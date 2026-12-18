@@ -478,7 +478,7 @@ export function generateCase(options: GenerateCaseOptions): ClinicalCase {
       { title: "05 · Consejo y recurrencia", text: `${counseling.displayRisk}: ${counseling.explanation}` },
     ],
     mermaid: mermaidFor(disease),
-    image: demo ? "/images/huntington-proband.jpg" : undefined,
+
   };
 }
 

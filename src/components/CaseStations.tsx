@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -60,13 +59,7 @@ export function StationOne({ caseData, state, act, busy, navigate }: StationProp
         </div>
         <div className="patient-grid">
           <div className="patient-media">
-            {caseData.image ? (
-              <div className="patient-photo">
-                <Image src={caseData.image} alt="Fotografía clínica ficticia del paciente del caso demostrativo" fill priority sizes="(max-width: 900px) 100vw, 45vw" />
-                <div className="photo-scanline" />
-                <div className="patient-photo-label"><span>PACIENTE FICTICIO</span><span>IMAGEN CLÍNICA SIMULADA</span></div>
-              </div>
-            ) : <ClinicalPortrait caseData={caseData} />}
+            <ClinicalPortrait caseData={caseData} />
             <div className="patient-id-card">
               <div><span>Probando</span><strong>{caseData.proband.name}</strong></div>
               <dl><div><dt>Edad</dt><dd>{caseData.proband.age} años</dd></div><div><dt>Sexo registral</dt><dd>{caseData.proband.sex === "male" ? "Masculino" : "Femenino"}</dd></div><div><dt>Inicio</dt><dd>{caseData.proband.onset} años</dd></div><div><dt>Curso</dt><dd>{caseData.proband.expressivity}</dd></div></dl>
